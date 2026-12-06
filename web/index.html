@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helldivers 2 Major Order</title>
+</head>
+<body>
+    <h1>Current Major Order in Helldivers 2</h1>
+    <p id="major-order"></p>
+    <script>
+        async function fetchMajorOrder() {
+            try {
+                const response = await fetch('https://api.example.com/helldivers2/major-order');
+                const data = await response.json();
+                document.getElementById('major-order').innerText = data.majorOrder;
+            } catch (error) {
+                document.getElementById('major-order').innerText = 'Failed to fetch Major Order.';
+                console.error('Error fetching Major Order:', error);
+            }
+        }
+
+        fetchMajorOrder();
+    </script>
+</body>
+</html>
